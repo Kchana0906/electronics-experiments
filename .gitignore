@@ -1,0 +1,8 @@
+# PlatformIO build files
+**/.pio/
+
+# macOS
+.DS_Store
+
+# VS Code workspace settings
+.vscode/
