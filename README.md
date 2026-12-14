@@ -34,6 +34,7 @@ electronics-experiments/
 └── experiments/
     └── <category>/
         └── <number>-<experiment-name>/
+            ├── DEVELOPMENT_LOG.md
             ├── README.md
             ├── circuit/
             ├── photos/
@@ -48,7 +49,7 @@ electronics-experiments/
 
 例：`001-led-switching`
 
-実験記録には、使用部品・試したこと・動作結果・気づいたことなどを簡潔に残します。
+実験記録(README.md,DEVELOPMENT_LOG.md)には、使用部品・試したこと・動作結果・気づいたことなどを簡潔に残します。
 
 回路図、写真、ソースコードなども必要に応じて保存します。
 
@@ -63,3 +64,41 @@ electronics-experiments/
 - VS Code
 - KiCad / Fritzing（回路図作成など）
 - Markdown（実験記録）
+
+## Build & Upload
+
+Arduinoを使用する実験では、PlatformIOを使用してプログラムのビルド・書き込みを行います。
+
+### Requirements
+
+- Visual Studio Code
+- PlatformIO IDE
+- Arduino Uno（実験に応じて変更）
+
+### Build
+
+各実験フォルダにある `platformio.ini` を使用してビルドします。
+
+リポジトリのルートディレクトリから、以下のコマンドを実行します。
+
+```bash
+pio run -d experiments/<category>/<experiment-name>
+```
+
+### Upload
+
+Arduinoにプログラムを書き込む場合は、以下を実行します。
+
+```bash
+pio run -d experiments/<category>/<experiment-name> -t upload
+```
+
+### Serial Monitor
+
+シリアルモニターを起動する場合は、以下を実行します。
+
+```bash
+pio device monitor -d experiments/<category>/<experiment-name>
+```
+
+各実験の使用ボードや設定は、それぞれの `platformio.ini` を確認してください。
